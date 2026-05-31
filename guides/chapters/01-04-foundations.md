@@ -1,0 +1,66 @@
+# Chapters 01-04: Foundations
+
+## Chapter 01. Eino 개요와 ChatModel
+
+목표:
+
+- Eino가 LLM 애플리케이션에서 제공하는 Component 개념을 이해합니다.
+- `ChatModel`의 역할을 이해합니다.
+- 실제 GPT API 없이 fake ChatModel로 테스트 가능한 구조를 만듭니다.
+- 이후 OpenAI 모델로 교체 가능한 interface 기반 흐름을 잡습니다.
+
+완료 기준:
+
+- `internal/fake`에 fake ChatModel이 있습니다.
+- `internal/llm/chat`에 fake model을 주입할 수 있는 service가 있습니다.
+- `cmd/ch01-chatmodel` 예제가 외부 API 없이 실행됩니다.
+- `go test ./...`가 통과합니다.
+
+## Chapter 02. Prompt Template과 Message 설계
+
+목표:
+
+- Eino의 `ChatTemplate`이 변수를 message 목록으로 바꾸는 흐름을 이해합니다.
+- system prompt, optional history, user question 순서의 message 설계를 테스트합니다.
+- fake ChatModel로 template 결과가 model 입력에 전달되는지 검증합니다.
+
+완료 기준:
+
+- `internal/llm/prompting`에 기본 ChatTemplate이 있습니다.
+- `internal/llm/chat.Service`가 `AskWithHistory`로 history를 받을 수 있습니다.
+- `cmd/ch02-prompt-template` 예제가 외부 API 없이 실행됩니다.
+- `go test ./...`가 통과합니다.
+
+## Chapter 03. OpenAI ChatModel 연동
+
+목표:
+
+- Eino extension의 OpenAI ChatModel을 생성하는 방법을 이해합니다.
+- fake ChatModel과 실제 OpenAI ChatModel이 같은 `model.BaseChatModel` 경계로 교체되는 구조를 확인합니다.
+- 실제 API 호출을 opt-in integration test로 분리합니다.
+
+완료 기준:
+
+- `internal/llm/openai`에 OpenAI ChatModel factory가 있습니다.
+- `.env` 또는 환경 변수 기반 `OPENAI_API_KEY`, `OPENAI_MODEL`, `OPENAI_BASE_URL` config가 있습니다.
+- `RUN_EINO_INTEGRATION=1`일 때만 실제 API 호출 test가 실행됩니다.
+- `cmd/ch03-openai-chatmodel` 예제가 기본 실행에서는 API를 호출하지 않습니다.
+- 기본 `go test ./...`가 외부 API 없이 통과합니다.
+
+## Chapter 04. Tool Calling
+
+목표:
+
+- Eino의 tool metadata와 tool 실행 interface를 이해합니다.
+- `ChatModel.WithTools`로 model에게 tool schema를 전달하는 흐름을 확인합니다.
+- model이 생성한 `ToolCall`과 tool 결과인 `ToolMessage`의 연결 방식을 확인합니다.
+- 위험한 시스템 접근 없이 안전한 calculator tool로 실제 tool 실행을 테스트합니다.
+
+완료 기준:
+
+- `internal/tools`에 실제 계산을 수행하는 safe `calculator` tool이 있습니다.
+- Eino `compose.ToolsNode`로 tool call을 실행하는 helper가 있습니다.
+- `internal/llm/toolcalling`에 model -> tool -> model final answer loop를 실행하는 service가 있습니다.
+- `cmd/ch04-tool-calling` 예제가 `OPENAI_API_KEY`를 읽어 실제 model-backed tool calling을 실행합니다.
+- Integration test는 `RUN_EINO_INTEGRATION=1`에서만 실제 OpenAI API를 호출합니다.
+- `go test ./...`가 통과합니다.

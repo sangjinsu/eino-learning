@@ -22,14 +22,20 @@ go run ./cmd/ch01-chatmodel "Eino는 어떤 문제를 해결하나요?"
 go run ./cmd/ch10-mcp-client
 ```
 
+GraphTool 예시는 OpenAI ChatModel 기반 ReAct Agent가 DevOps triage graph를 tool로 호출하는 흐름을 보여줍니다.
+
+```bash
+go run ./cmd/ch12-graphtool 'checkout prod에서 500 errors가 배포 이후 증가했습니다'
+```
+
 ## 문서 읽는 순서
 
 | 문서 | 용도 |
 | --- | --- |
 | [docs/learning-roadmap.md](docs/learning-roadmap.md) | 전체 학습 순서와 원칙 |
-| [guides/chapters.md](guides/chapters.md) | chapter별 목표와 완료 기준 |
+| [guides/chapters.md](guides/chapters.md) | chapter group별 목표와 완료 기준 index |
 | [docs/progress.md](docs/progress.md) | 완료 상태, 대표 실행 명령, 검증 명령 |
-| [docs/notes.md](docs/notes.md) | 개념 설명, 흐름 그래프, 학습 포인트 |
+| [docs/notes.md](docs/notes.md) | chapter group별 개념 설명과 흐름 그래프 index |
 | [guides/workflow.md](guides/workflow.md) | 작업 순서와 테스트 원칙 |
 | [guides/security.md](guides/security.md) | API key와 외부 호출 안전 규칙 |
 
@@ -65,6 +71,7 @@ flowchart LR
 | 09 | Markdown/Text 기반 RAG | `cmd/ch09-rag` | 필요 |
 | 10 | local stdio MCP server와 demo client | `cmd/ch10-mcp-client` | 불필요 |
 | 11 | ReAct Agent와 calculator tool loop | `cmd/ch11-react-agent` | 필요 |
+| 12 | GraphTool과 DevOps triage graph | `cmd/ch12-graphtool` | 필요 |
 
 상세한 목표와 완료 기준은 [guides/chapters.md](guides/chapters.md)를, 대표 실행 명령과 검증 명령은 [docs/progress.md](docs/progress.md)를, 각 chapter의 개념 설명과 그래프는 [docs/notes.md](docs/notes.md)를 봅니다.
 
@@ -101,6 +108,7 @@ go test ./internal/llm/chain -run 'TestService|TestNewService' -count=1
 go test ./cmd/ch09-rag ./internal/llm/rag -count=1
 go test ./internal/mcpdemo ./cmd/ch10-mcp-server ./cmd/ch10-mcp-client -count=1
 go test ./cmd/ch11-react-agent ./internal/llm/agent -count=1
+go test ./internal/graphtool ./internal/llm/graphtool ./cmd/ch12-graphtool -count=1
 ```
 
 실제 OpenAI integration test 예시:
@@ -111,6 +119,6 @@ RUN_EINO_INTEGRATION=1 go test ./internal/llm/openai -run TestOpenAIChatModelInt
 
 ## 현재 진행 상태
 
-- Chapter 01-11은 완료되어 있습니다.
-- 다음 주제는 Chapter 12 GraphTool입니다.
+- Chapter 01-12는 완료되어 있습니다.
+- 다음 주제는 Chapter 13 Human-in-the-loop입니다.
 - 최신 완료 상태와 검증 포인트는 [docs/progress.md](docs/progress.md)에 유지합니다.
