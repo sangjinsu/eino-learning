@@ -33,9 +33,9 @@ go run ./cmd/ch12-graphtool 'checkout prod에서 500 errors가 배포 이후 증
 | 문서 | 용도 |
 | --- | --- |
 | [docs/learning-roadmap.md](docs/learning-roadmap.md) | 전체 학습 순서와 원칙 |
-| [guides/chapters.md](guides/chapters.md) | chapter별 목표와 완료 기준 |
+| [guides/chapters.md](guides/chapters.md) | chapter group별 목표와 완료 기준 index |
 | [docs/progress.md](docs/progress.md) | 완료 상태, 대표 실행 명령, 검증 명령 |
-| [docs/notes.md](docs/notes.md) | 개념 설명, 흐름 그래프, 학습 포인트 |
+| [docs/notes.md](docs/notes.md) | chapter group별 개념 설명과 흐름 그래프 index |
 | [guides/workflow.md](guides/workflow.md) | 작업 순서와 테스트 원칙 |
 | [guides/security.md](guides/security.md) | API key와 외부 호출 안전 규칙 |
 
