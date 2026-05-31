@@ -198,6 +198,27 @@
 
 ## Chapter 11 이후 로드맵
 
-- Chapter 12: GraphTool
+## Chapter 12. GraphTool
+
+목표:
+
+- `compose.Graph`로 만든 deterministic workflow를 Eino tool contract로 노출하는 방식을 이해합니다.
+- GraphTool adapter가 JSON tool arguments를 graph input으로 바꾸고, graph output을 JSON tool result로 돌려주는 경계를 확인합니다.
+- 작은 DevOps triage graph를 ReAct Agent에 등록해 agent가 structured workflow를 tool처럼 호출하는 흐름을 확인합니다.
+- CLI에서 등록된 tool, GraphTool input shape, final answer를 순서대로 확인합니다.
+
+완료 기준:
+
+- `internal/graphtool`에 학습용 `NewInvokableGraphTool` adapter가 있습니다.
+- `internal/llm/graphtool`에 DevOps triage graph와 `devops_triage` tool factory가 있습니다.
+- triage graph는 symptom, service, environment를 받아 severity, summary, next actions를 반환합니다.
+- `cmd/ch12-graphtool` 예제가 `OPENAI_API_KEY`를 읽어 실제 OpenAI ChatModel 기반 ReAct Agent에 GraphTool을 등록합니다.
+- CLI 기본 질문은 한국어 DevOps incident 예시로 구성합니다.
+- Unit test는 외부 API 없이 GraphTool adapter, triage graph, CLI formatting을 검증합니다.
+- Integration test는 `RUN_EINO_INTEGRATION=1`에서만 실제 OpenAI API를 호출합니다.
+- `go test ./...`가 통과합니다.
+
+## Chapter 12 이후 로드맵
+
 - Chapter 13: Human-in-the-loop
 - Chapter 14: Mini Project, DevOps Assistant

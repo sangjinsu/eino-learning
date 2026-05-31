@@ -266,3 +266,30 @@ flowchart TD
 ```
 
 이 그래프에서 애플리케이션 코드는 `ChatModel -> ToolsNode -> ChatModel`을 직접 반복하지 않습니다. tool schema 등록, tool 실행, 다음 model 호출을 ReAct Agent가 graph로 관리하는 것이 Chapter 11의 핵심입니다.
+
+## Chapter 12
+
+- GraphTool은 Graph, Chain, Workflow처럼 compile 가능한 Eino composition을 agent가 호출할 수 있는 tool로 감싸는 adapter입니다.
+- 이번 장은 외부 예제 repository를 dependency로 추가하지 않고, 현재 Eino version 위에서 학습용 `internal/graphtool.NewInvokableGraphTool`을 직접 둡니다.
+- adapter는 tool argument JSON을 typed graph input으로 decode하고, compiled `Runnable.Invoke` 결과를 JSON string으로 encode합니다.
+- `devops_triage` tool은 `compose.Graph`로 만든 deterministic DevOps triage workflow를 감싼 예시입니다.
+- graph는 `normalize -> classify -> recommend -> format_output` 순서로 symptom, service, environment를 severity, summary, next actions로 바꿉니다.
+- 실행 예시는 `go run ./cmd/ch12-graphtool 'checkout prod에서 500 errors가 배포 이후 증가했습니다'`이며, OpenAI ChatModel 기반 ReAct Agent라 `OPENAI_API_KEY`가 필요합니다.
+- API key 없이 흐름을 확인할 때는 `go test ./internal/graphtool ./internal/llm/graphtool ./cmd/ch12-graphtool -count=1`을 사용합니다.
+- 출력의 `registered tools`와 `graph tool input shape`를 먼저 확인한 뒤, final answer가 `devops_triage` 결과를 반영하는지 봅니다.
+
+```mermaid
+flowchart TD
+    question["질문"] --> agent["ReAct Agent"]
+    agent --> model1["ChatModel"]
+    model1 --> toolCall["ToolCall: devops_triage"]
+    toolCall --> graphTool["GraphTool adapter"]
+    graphTool --> normalize["normalize"]
+    normalize --> classify["classify severity"]
+    classify --> recommend["recommend actions"]
+    recommend --> output["JSON tool result"]
+    output --> model2["ChatModel"]
+    model2 --> answer["final answer"]
+```
+
+이 그래프에서 agent는 graph 내부 node를 직접 알지 못합니다. agent에게는 `devops_triage`라는 tool schema만 보이고, 운영 triage 절차는 Graph 안에서 deterministic하게 실행되는 것이 Chapter 12의 핵심입니다.
