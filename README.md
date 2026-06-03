@@ -28,6 +28,12 @@ GraphTool 예시는 OpenAI ChatModel 기반 ReAct Agent가 DevOps triage graph�
 go run ./cmd/ch12-graphtool 'checkout prod에서 500 errors가 배포 이후 증가했습니다'
 ```
 
+Human-in-the-loop 예시는 외부 API 없이 approval interrupt와 checkpoint resume을 보여줍니다.
+
+```bash
+go run ./cmd/ch13-human-loop
+```
+
 ## 문서 읽는 순서
 
 | 문서 | 용도 |
@@ -54,6 +60,7 @@ flowchart LR
     rag --> mcp["MCP"]
     mcp --> agent["ReAct Agent"]
     agent --> graphtool["GraphTool"]
+    graphtool --> human["Human-in-the-loop"]
 ```
 
 ## Chapter Index
@@ -72,6 +79,7 @@ flowchart LR
 | 10 | local stdio MCP server와 demo client | `cmd/ch10-mcp-client` | 불필요 |
 | 11 | ReAct Agent와 calculator tool loop | `cmd/ch11-react-agent` | 필요 |
 | 12 | GraphTool과 DevOps triage graph | `cmd/ch12-graphtool` | 필요 |
+| 13 | approval interrupt와 checkpoint resume | `cmd/ch13-human-loop` | 불필요 |
 
 상세한 목표와 완료 기준은 [guides/chapters.md](guides/chapters.md)를, 대표 실행 명령과 검증 명령은 [docs/progress.md](docs/progress.md)를, 각 chapter의 개념 설명과 그래프는 [docs/notes.md](docs/notes.md)를 봅니다.
 
@@ -109,6 +117,7 @@ go test ./cmd/ch09-rag ./internal/llm/rag -count=1
 go test ./internal/mcpdemo ./cmd/ch10-mcp-server ./cmd/ch10-mcp-client -count=1
 go test ./cmd/ch11-react-agent ./internal/llm/agent -count=1
 go test ./internal/graphtool ./internal/llm/graphtool ./cmd/ch12-graphtool -count=1
+go test ./internal/llm/humanloop ./cmd/ch13-human-loop -count=1
 ```
 
 실제 OpenAI integration test 예시:
@@ -119,6 +128,6 @@ RUN_EINO_INTEGRATION=1 go test ./internal/llm/openai -run TestOpenAIChatModelInt
 
 ## 현재 진행 상태
 
-- Chapter 01-12는 완료되어 있습니다.
-- 다음 주제는 Chapter 13 Human-in-the-loop입니다.
+- Chapter 01-13은 완료되어 있습니다.
+- 다음 주제는 Chapter 14 Mini Project, DevOps Assistant입니다.
 - 최신 완료 상태와 검증 포인트는 [docs/progress.md](docs/progress.md)에 유지합니다.
