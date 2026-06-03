@@ -13,21 +13,21 @@
 
 ```mermaid
 sequenceDiagram
-    participant CLI
-    participant Graph
-    participant Store as Checkpoint Store
-    participant Human as Reviewer
+    participant CLI as CLI 예제
+    participant Graph as 승인 Graph
+    participant Store as Checkpoint 저장소
+    participant Human as 검토자
 
-    CLI->>Graph: Invoke incident with checkpointID
-    Graph->>Graph: triage severity and proposed action
-    Graph->>Store: save state via StatefulInterrupt
-    Graph-->>CLI: interruptID + approval request
-    CLI->>Human: show proposed action
-    Human-->>CLI: approval decision
+    CLI->>Graph: incident와 checkpointID로 실행
+    Graph->>Graph: 심각도와 제안 조치 산출
+    Graph->>Store: StatefulInterrupt로 상태 저장
+    Graph-->>CLI: interruptID와 승인 요청 반환
+    CLI->>Human: 제안된 조치 표시
+    Human-->>CLI: 승인 결정 입력
     CLI->>Graph: ResumeWithData(interruptID, decision)
-    Graph->>Store: load checkpointID
-    Graph->>Graph: apply reviewer decision
-    Graph-->>CLI: final result
+    Graph->>Store: checkpointID로 저장 상태 복원
+    Graph->>Graph: 검토자 결정 적용
+    Graph-->>CLI: 최종 결과 반환
 ```
 
 이 흐름에서 `interruptID`와 `checkpointID`를 섞으면 안 됩니다. `checkpointID`는 어느 실행 상태를 이어갈지 정하고, `interruptID`는 그 실행 안에서 어떤 사람 개입 지점에 데이터를 넣을지 정합니다.
