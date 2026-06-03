@@ -7,12 +7,15 @@
 - Agent 또는 Graph 실행 중 사람의 승인, 수정, 재개가 필요한 지점을 학습합니다.
 - 자동 실행과 수동 승인의 경계를 작은 예제로 확인합니다.
 - 외부 시스템을 실제로 변경하지 않는 안전한 approval flow를 우선합니다.
+- DevOps incident triage 후 위험한 next action을 approval interrupt로 멈추고 checkpoint로 재개합니다.
 
 완료 기준:
 
+- `internal/llm/humanloop`에 approval interrupt와 resume을 감싼 service가 있습니다.
+- `cmd/ch13-human-loop` 예제가 approval request, reviewer decision, final result를 출력합니다.
 - Human approval이 필요한 흐름을 unit test로 재현합니다.
 - 기본 검증은 외부 API 없이 통과합니다.
-- 실제 provider 또는 외부 호출이 필요하면 `RUN_EINO_INTEGRATION=1`으로 opt-in합니다.
+- 실제 provider 또는 외부 호출은 사용하지 않습니다.
 
 ## Chapter 14. Mini Project, DevOps Assistant
 

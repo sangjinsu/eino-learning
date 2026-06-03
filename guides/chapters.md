@@ -29,7 +29,7 @@
 | 10 | MCP 기초 | 완료 |
 | 11 | ReAct Agent | 완료 |
 | 12 | GraphTool | 완료 |
-| 13 | Human-in-the-loop | 예정 |
+| 13 | Human-in-the-loop | 완료 |
 | 14 | Mini Project, DevOps Assistant | 예정 |
 
 ## Completion Policy
